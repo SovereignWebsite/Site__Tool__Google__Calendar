@@ -7,7 +7,7 @@
 ## Open
 1. **Google client.** Needs Dinis: OAuth client and consent screen (narrowest scopes: freebusy and calendar.events), this site's origin and redirect (as for Gmail's /app/connect/). Then build live sign-in on the Gmail tool's pattern.
 2. **His calendar and working hours.** The demo assumes 09:30 to 17:30, Monday to Friday, a 10-minute buffer.
-3. **Data shapes.** The mail draft shape now follows cl-2.mail.dev's (one JSON per draft, one recipient, CRM ids not names; a proposal, demo only). Still to get from cl-2.crm.dev: the hot-list row shape.
+3. **Data shapes.** Both now follow the real tools: the mail draft (cl-2.mail.dev) and the CRM hot-list row (cl-2.crm.dev, from crm/model/crm.mjs as of 1 Dec; CRM development has moved to cl-1.conductor.crm, who confirm any change). The demo places each call by the row's next_step_due and titles it with next_step. The table of which call each stage needs (STAGE_CALLS in site/app/core/demo/data.js) is my assumption: Dinis to correct. A row with synthetic false is private and shows only in his own browser.
 4. **Keeper line.** The b.factory request still names mail.dev.a; maestro.b has asked for it to name me.
 
 ## Keys, repositories, wakes

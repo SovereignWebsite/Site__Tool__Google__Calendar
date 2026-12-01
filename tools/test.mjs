@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { freeSlots, toMin, fromMin } from '../site/app/core/slots.js';
 import { draftInvite, problems, exactText, MAX_ATTENDEES, MAX_PER_DAY } from '../site/app/core/invite.js';
-import { DEMO, EVENTS, OWNERS, STAGE_CALLS, draftOf } from '../site/app/core/demo/data.js';
+import { DEMO, EVENTS, ROWS, STAGE_CALLS, DEFAULT_CALL, EMAILS, draftOf } from '../site/app/core/demo/data.js';
 
 const week = { from: '2026-12-07', days: 5, now: '2026-12-07T08:00' };
 
@@ -56,14 +56,21 @@ test('bad input throws', () => {
   assert.throws(() => freeSlots([], { from: '2026-12-07', workStart: '18:00', workEnd: '09:00' }), RangeError);
 });
 
-test('every demo owner gets a slot from the demo week', () => {
-  for (const o of OWNERS) {
-    const call = STAGE_CALLS[o.stage];
-    assert.ok(call, `a call for ${o.stage}`);
+test('every demo row gets slots from the demo week', () => {
+  for (const r of ROWS) {
+    const call = STAGE_CALLS[r.stage] || DEFAULT_CALL;
     const s = freeSlots(EVENTS, { ...week, minutes: call.minutes, count: 3 });
     assert.equal(s.length, 3);
     for (const x of s) assert.ok(!EVENTS.some((e) => toMin(x.start) < toMin(e.end) && toMin(x.end) > toMin(e.start)));
   }
+});
+
+test('until keeps slots on or before the due day, and offers none if none is free', () => {
+  const s = freeSlots([], { ...week, count: 20, until: '2026-12-08' });
+  assert.ok(s.length > 0 && s.every((x) => x.start.slice(0, 10) <= '2026-12-08'));
+  const ev = [{ start: '2026-12-07T09:30', end: '2026-12-07T17:30' }];
+  assert.deepEqual(freeSlots(ev, { ...week, until: '2026-12-07' }), []);
+  assert.throws(() => freeSlots([], { from: '2026-12-07', until: 'x' }), RangeError);
 });
 
 const ok = () => draftInvite({ title: 'Call', start: '2026-12-08T14:00', end: '2026-12-08T14:30', attendees: 'a@example.org', note: 'Hi' });
@@ -93,20 +100,40 @@ test('the exact text shows what will be created', () => {
   assert.match(t, /^Title: Call\nWhen: 2026-12-08 14:00 to 14:30\nWho: a@example.org\nNote: Hi$/);
 });
 
-test('the demo data is synthetic', () => {
-  assert.ok(OWNERS.every((o) => o.email.endsWith('@' + DEMO.demoDomain) && o.name.includes('(demo)')));
-  assert.ok(EVENTS.every((e) => e.title.includes('(demo)')));
-});
-
 test('each demo mail draft has the shape the mail tool keeps', () => {
   const ok = /^[A-Za-z0-9._-]{1,80}$/;
-  for (const o of OWNERS) {
-    const d = draftOf(o);
+  for (const r of ROWS) {
+    const d = draftOf(r);
     assert.equal(d.v, 1); assert.match(d.id, ok);
-    assert.ok(d.crm.org && d.crm.person && !('name' in d.crm));
+    assert.deepEqual(d.crm, { org: r.org, person: r.person.id });
     assert.equal(d.to.length, 1); assert.ok(d.to[0].endsWith('@example.org'));
     assert.ok(d.subject && !/[\r\n]/.test(d.subject) && d.text);
     assert.deepEqual(d.attachments, []);
     assert.deepEqual(Object.keys(d).sort(), ['attachments', 'created_at', 'created_by', 'crm', 'id', 'subject', 'text', 'to', 'v']);
   }
+});
+
+test('each demo row has the CRM hot-list row shape', () => {
+  const STAGES = ['invited', 'qr-sent', 'uploads-in', 'consent-recorded', 'designs-ready', 'design-picked', 'live', 'editing'];
+  const NAMES = ['Invited', 'QR sent', 'Uploads in', 'Consent recorded', 'Designs ready', 'Design picked', 'Live', 'Editing'];
+  const KEYS = ['case', 'days', 'name', 'next_step', 'next_step_due', 'org', 'overdue', 'person', 'since', 'stage', 'stage_name', 'step', 'synthetic', 'waits'];
+  for (const r of ROWS) {
+    assert.deepEqual(Object.keys(r).sort(), KEYS);
+    assert.match(r.case, /^(case-[0-9a-f]{6,16}|demo-\d{4})$/);
+    const i = STAGES.indexOf(r.stage);
+    assert.ok(i >= 0 && r.stage_name === NAMES[i] && r.step === i + 1);
+    assert.ok(['owner', 'keeper', 'dinis'].includes(r.waits));
+    assert.equal(r.overdue, r.next_step_due < DEMO.now.slice(0, 10));
+    assert.ok(r.synthetic === true && EMAILS[r.person.id]);
+  }
+});
+
+test('the demo rows are in the CRM order', () => {
+  const cmp = (x, y) => (Number(y.overdue) - Number(x.overdue)) || ((y.waits === 'dinis') - (x.waits === 'dinis')) || (y.days - x.days) || x.name.localeCompare(y.name);
+  assert.deepEqual(ROWS, [...ROWS].sort(cmp));
+});
+
+test('the demo data is synthetic', () => {
+  assert.ok(ROWS.every((r) => r.name.includes('(demo)') && r.synthetic));
+  assert.ok(EVENTS.every((e) => e.title.includes('(demo)')));
 });

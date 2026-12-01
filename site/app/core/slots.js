@@ -20,11 +20,13 @@ const clock = (s) => { const m = /^(\d\d):(\d\d)$/.exec(String(s)); return m ? N
 //   events: [{ start, end, free? }]  (free: true means it does not block, for example an all-day note)
 //   o.from: first day "YYYY-MM-DD"; o.days: how many days to look at; o.workDays: 0 is Sunday ... 6 is Saturday
 //   o.workStart, o.workEnd: "HH:MM"; o.minutes: length of the call; o.buffer: minutes kept clear around each event
-//   o.count: how many to offer; o.now: nothing earlier than this; o.step: slots start on this many minutes
+//   o.until: last day to offer, "YYYY-MM-DD" (for a next step that is due that day); o.count: how many to offer; o.now: nothing earlier than this; o.step: slots start on this many minutes
 // Spread: the earliest slot of each day first, then the next ones, so the offer is not three in one afternoon.
 export function freeSlots(events, o = {}) {
   const { from, days = 5, workStart = '09:30', workEnd = '17:30', workDays = [1, 2, 3, 4, 5],
-    minutes = 30, buffer = 10, count = 3, now = '1970-01-01T00:00', step = 30 } = o;
+    minutes = 30, buffer = 10, count = 3, now = '1970-01-01T00:00', step = 30, until = '' } = o;
+  const lastDay = until ? toMin(`${until}T00:00`) : Infinity;
+  if (Number.isNaN(lastDay)) throw new RangeError('until must be YYYY-MM-DD');
   const base = toMin(`${from}T00:00`);
   const ws = clock(workStart), we = clock(workEnd), nowM = toMin(now);
   if (Number.isNaN(base)) throw new RangeError('from must be YYYY-MM-DD');
@@ -41,6 +43,7 @@ export function freeSlots(events, o = {}) {
   const perDay = [];
   for (let d = 0; d < days; d++) {
     const day = base + d * DAY;
+    if (day > lastDay) break;
     if (!workDays.includes(new Date(day * 60000).getUTCDay())) continue;
     const list = [];
     for (let s = day + ws; s + minutes <= day + we; s += step) {
