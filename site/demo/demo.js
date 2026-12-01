@@ -1,7 +1,7 @@
 // The demo page. Synthetic data only; no network, no storage, no Google. Text is set with textContent, never as HTML.
 import { freeSlots, toMin } from '/app/core/slots.js';
 import { draftInvite, problems, exactText } from '/app/core/invite.js';
-import { DEMO, EVENTS, OWNERS, STAGE_CALLS } from '/app/core/demo/data.js';
+import { DEMO, EVENTS, OWNERS, STAGE_CALLS, draftOf } from '/app/core/demo/data.js';
 
 const $ = (id) => document.getElementById(id);
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -77,7 +77,7 @@ function pick(o) {
   $('title').value = `Call with ${o.name}: ${STAGE_CALLS[o.stage].kind}`;
   $('who').value = o.email;
   $('note').value = o.next;
-  $('mail').textContent = o.mail;
+  const m = draftOf(o); $('mail').textContent = `To: ${m.to[0]}\nSubject: ${m.subject}\nCRM: ${m.crm.org}, ${m.crm.person}\n\n${m.text}`;
   $('done').textContent = ''; $('errs').textContent = '';
   renderAll();
 }

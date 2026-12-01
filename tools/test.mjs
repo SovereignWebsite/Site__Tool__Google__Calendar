@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { freeSlots, toMin, fromMin } from '../site/app/core/slots.js';
 import { draftInvite, problems, exactText, MAX_ATTENDEES, MAX_PER_DAY } from '../site/app/core/invite.js';
-import { DEMO, EVENTS, OWNERS, STAGE_CALLS } from '../site/app/core/demo/data.js';
+import { DEMO, EVENTS, OWNERS, STAGE_CALLS, draftOf } from '../site/app/core/demo/data.js';
 
 const week = { from: '2026-12-07', days: 5, now: '2026-12-07T08:00' };
 
@@ -96,4 +96,17 @@ test('the exact text shows what will be created', () => {
 test('the demo data is synthetic', () => {
   assert.ok(OWNERS.every((o) => o.email.endsWith('@' + DEMO.demoDomain) && o.name.includes('(demo)')));
   assert.ok(EVENTS.every((e) => e.title.includes('(demo)')));
+});
+
+test('each demo mail draft has the shape the mail tool keeps', () => {
+  const ok = /^[A-Za-z0-9._-]{1,80}$/;
+  for (const o of OWNERS) {
+    const d = draftOf(o);
+    assert.equal(d.v, 1); assert.match(d.id, ok);
+    assert.ok(d.crm.org && d.crm.person && !('name' in d.crm));
+    assert.equal(d.to.length, 1); assert.ok(d.to[0].endsWith('@example.org'));
+    assert.ok(d.subject && !/[\r\n]/.test(d.subject) && d.text);
+    assert.deepEqual(d.attachments, []);
+    assert.deepEqual(Object.keys(d).sort(), ['attachments', 'created_at', 'created_by', 'crm', 'id', 'subject', 'text', 'to', 'v']);
+  }
 });
