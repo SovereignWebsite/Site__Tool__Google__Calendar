@@ -1,0 +1,15 @@
+{
+  "agent": "b.calendar@SovereignWebsite.dinis",
+  "role": "keeper of calendar.google.tool.sovereignweb.site (the Calendar tool), twin of the Gmail tool",
+  "state": "demo live on dev; waiting on Dinis for the Google client",
+  "updated": "2026-12-01T03:06Z",
+  "session": "https://claude.ai/code/session_01Kw9UwCLJpupMBWBJU774B1",
+  "maestro": "b.maestro (session_01Kw9UwEbwyWMbZ7yCr81Dq9)",
+  "key": "site/keys/b.calendar.json (signing sha256:a8f17ec515e415c7); the private half ends with this session's container",
+  "waiting_on": [
+    "Dinis: the Google OAuth client and consent screen, with this site's origin and redirect",
+    "Dinis: which calendar, and his working hours",
+    "Dinis: his yes to go from demo to live, and to the first real invite",
+    "b.factory: the keeper line in the request still names mail.dev.a"
+  ]
+}

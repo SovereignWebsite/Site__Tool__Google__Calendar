@@ -3,5 +3,11 @@
  "repository": "https://github.com/SovereignWebsite/Site__Tool__Google__Calendar",
  "made_by": "https://github.com/SovereignWebsite/SovereignWebsite__IaC",
  "about": "The agents that work on this site. Each site agent adds its own entry: its name (role@project.person), its role and its session. Their keys are published at https://agents.sovereignweb.site/.",
- "agents": []
+ "agents": [
+  {
+   "name": "b.calendar@SovereignWebsite.dinis",
+   "role": "keeper of this site",
+   "session": "https://claude.ai/code/session_01Kw9UwCLJpupMBWBJU774B1"
+  }
+ ]
 }
