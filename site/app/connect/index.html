@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/app/app.css">
+<title>Connect · Sovereign Calendar</title>
+<meta name="description" content="Connect your Google account to Sovereign Calendar: free/busy only, token in memory only. Not affiliated with or endorsed by Google.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sovereign Calendar">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://calendar.google.tool.sovereignweb.site/app/connect/">
+<meta property="og:title" content="Connect · Sovereign Calendar">
+<meta property="og:description" content="Connect your Google account to Sovereign Calendar: free/busy only, token in memory only. Not affiliated with or endorsed by Google.">
+<meta property="og:image" content="https://calendar.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sovereign Calendar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect · Sovereign Calendar">
+<meta name="twitter:description" content="Connect your Google account to Sovereign Calendar: free/busy only, token in memory only. Not affiliated with or endorsed by Google.">
+<meta name="twitter:image" content="https://calendar.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://calendar.google.tool.sovereignweb.site/app/connect/">
+</head>
+<body>
+<header><a class="brand" href="/">Sovereign Calendar</a> <a href="/app/connect/">Connect</a> <a href="/demo/">Demo</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></header>
+<main id="main">
+<h1>Connect your Google account</h1>
+<p>Sovereign Calendar asks Google for one permission per feature, only when you press its button. For now that is <strong>free/busy only</strong>: when you are busy, never what your events are. Your token stays in this page's memory; reloading or leaving signs you out. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>. Not affiliated with or endorsed by Google.</p>
+<p id="notready" class="note" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off. The <a href="/demo/">demo</a> runs on synthetic events meanwhile.</p>
+<p><button id="signin" type="button" class="primary">Sign in with Google</button> <button id="signout" type="button" hidden>Sign out</button></p>
+<p id="who" role="status" aria-live="polite"></p>
+<h2>Permission</h2>
+<p><button id="g-freebusy" type="button" disabled>Allow free/busy</button> <code>calendar.freebusy</code></p>
+<h2>Check</h2>
+<p><button id="week" type="button" disabled>Show my busy times this week</button></p>
+<ul id="busy"></ul>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+</main>
+<script src="/app/config.js"></script>
+<script type="module" src="./connect.js"></script>
+</body>
+</html>

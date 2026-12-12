@@ -1,0 +1,8 @@
+{
+ "name": "G17, the Google cell's browser library",
+ "version": "v0.4.0",
+ "source": "https://appdata.google.tool.sovereignweb.site/api/v0/v0.4/v0.4.0/",
+ "repository": "SovereignWebsite/Site__Tool__Google__Appdata, dev 5c41775 (release landed at bc7b2ff)",
+ "manifest_sha256": "6311a767f87f2ef04e64900a57162fad121240709eff7c437c446f6b8396c4fb",
+ "copied": "unchanged, byte for byte; tests/g17-vendor.test.mjs fails if any file differs from manifest.json"
+}
