@@ -1,13 +1,15 @@
 // calendar-session.mjs: the Calendar tool's sign-in and Calendar calls, on the Google cell's shared library G17
-// (vendored v0.4.0 in ./vendor/g17/, byte-identical to Site__Tool__Google__Appdata's release, pinned by a test).
+// (vendored v0.5.0 in ./vendor/g17/, byte-identical to Site__Tool__Google__Appdata's release, pinned by a test).
 // - Token handling is G17's: memory only (a reload signs out), one scope per feature from a user action,
 //   include_granted_scopes off, a wider or narrower token refused and revoked.
 // - Scopes (brief G8-G9; chosen by the keeper, recorded by cl-1.gcp in clients.json): free/busy only for now.
 //   Booking will add calendar.app.created (a calendar the tool makes, and only its events), never full calendar access.
 // - The token goes only to www.googleapis.com, over https.
+// - External client, so G17's verified-account mode (v0.5.0): the account's token is checked (verified email) before it
+//   is held, email() is set, and a later grant from another account is refused and revoked (cl-1.google.dev G9-L1).
 // - External project (Dinis, 12 Dec 2026 23:32 UTC): any Google account, while the app is in Google's Testing mode
 //   only the test users Dinis adds.
-import { createSession as g17Session, GoogleApiError, VERSION } from './vendor/g17/v0.4.0/index.mjs';
+import { createSession as g17Session, GoogleApiError, VERSION } from './vendor/g17/v0.5.0/index.mjs';
 
 export const G17_VERSION = VERSION;
 export const CALENDAR_SCOPES = Object.freeze({ freebusy: 'https://www.googleapis.com/auth/calendar.freebusy' });
@@ -18,7 +20,7 @@ const MAX_DAYS = 31;
 
 /** createSession({ clientId, env }) -> G17 session for this site, plus busy(from, to). */
 export function createSession({ clientId = '', env = {} } = {}) {
-  const s = g17Session({ clientId, scopes: CALENDAR_SCOPES, hosts: [...CALENDAR_HOSTS], env });
+  const s = g17Session({ clientId, scopes: CALENDAR_SCOPES, hosts: [...CALENDAR_HOSTS], account: 'verified', env });
   const busy = async (from, to) => {
     const a = new Date(from), b = new Date(to);
     if (!(a < b) || (b - a) / 86400000 > MAX_DAYS) throw new GoogleApiError(0, `choose a range of up to ${MAX_DAYS} days`);

@@ -7,7 +7,7 @@ const say = (m, err) => { $('status').textContent = m || ''; $('status').classNa
 function show() {
   const on = s.isSignedIn();
   $('signin').hidden = on; $('signout').hidden = !on;
-  $('who').textContent = on ? 'Signed in.' : '';
+  $('who').textContent = on ? `Signed in as ${s.email()}.` : '';
   $('g-freebusy').disabled = !on || s.has('freebusy');
   if (s.has('freebusy')) $('g-freebusy').textContent = 'Allowed: free/busy';
   $('week').disabled = !s.has('freebusy');
@@ -20,7 +20,7 @@ const loadGis = () => (globalThis.google?.accounts?.oauth2 ? Promise.resolve() :
   t.onload = () => ok(); t.onerror = () => { gis = null; no(new Error('Google sign-in did not load.')); }; document.head.appendChild(t);
 })));
 if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
-$('signin').addEventListener('click', () => act(loadGis().then(() => s.signIn()), () => 'Connected.'));
+$('signin').addEventListener('click', () => act(loadGis().then(() => s.signIn()), (r) => `Connected as ${r.email}.`));
 $('signout').addEventListener('click', () => act(s.signOut(), () => 'Signed out, and the token revoked at Google.'));
 $('g-freebusy').addEventListener('click', () => act(s.grant(['freebusy']), () => 'Free/busy allowed.'));
 $('week').addEventListener('click', () => {
