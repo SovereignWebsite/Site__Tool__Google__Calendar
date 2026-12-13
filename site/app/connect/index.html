@@ -29,10 +29,10 @@
 <header><a class="brand" href="/">Sovereign Calendar</a> <a href="/app/connect/">Connect</a> <a href="/demo/">Demo</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></header>
 <main id="main">
 <h1>Connect your Google account</h1>
-<p>Sovereign Calendar asks Google for one permission per feature, only when you press its button. For now that is <strong>free/busy only</strong>: when you are busy, never what your events are. Your token stays in this page's memory; reloading or leaving signs you out. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>. Not affiliated with or endorsed by Google.</p>
+<p>Sovereign Calendar asks Google for one permission per feature, only when you press its button. For now that is <strong>free/busy only</strong>: when you are busy, never what your events are. Your token stays in this page's memory; reloading or leaving signs you out. So that sign-in works in Safari, Google's sign-in script loads when this page opens, so Google learns of the visit before you press anything; no other page of this site loads it. <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>. Not affiliated with or endorsed by Google.</p>
 <p class="note" role="note">While Sovereign Apps is in testing, sign-in works only for Google accounts the team has added as testers; others see an access error. Google first shows testers a warning that the app is not yet verified.</p>
 <p id="notready" class="note" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off. The <a href="/demo/">demo</a> runs on synthetic events meanwhile.</p>
-<p><button id="signin" type="button" class="primary">Sign in with Google</button> <button id="signout" type="button" hidden>Sign out</button></p>
+<p><button id="signin" type="button" class="primary">Sign in with Google</button> <button id="continue" type="button" class="primary" hidden>Continue with Google</button> <button id="signout" type="button" hidden>Sign out</button></p>
 <p id="who" role="status" aria-live="polite"></p>
 <h2>Permission</h2>
 <p><button id="g-freebusy" type="button" disabled>Allow free/busy</button> <code>calendar.freebusy</code></p>

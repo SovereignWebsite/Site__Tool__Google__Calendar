@@ -39,4 +39,14 @@ assert.deepEqual(Object.values(CALENDAR_SCOPES), ['https://www.googleapis.com/au
 { let n = 0; const f = fake(); const base = f.env.fetch; f.env.fetch = async (url, init) => (String(url).includes('userinfo') && n++ === 1 ? { ok: true, status: 200, json: async () => ({ email: 'someone.else@example.org', email_verified: true }) } : base(url, init));
   const s = createSession({ clientId: 'cid', env: f.env }); await s.signIn(); await assert.rejects(s.grant(['freebusy']));
   assert.equal(s.isSignedIn(), true); assert.equal(s.email(), 'test.user@example.org'); assert.ok(!s.has('freebusy')); }
+// Safari (cell brief cf41f50): GIS loads at page load on this page, and no tap awaits anything before signIn()/grant()
+{ const js = readFileSync(new URL('../site/app/connect/connect.js', import.meta.url), 'utf8');
+  assert.match(js, /^if \(cfg\.clientId\) loadGis\(\)/m, 'GIS is loaded at page load');
+  assert.ok(!/\bawait\b/.test(js), 'no await in the Connect page script');
+  assert.ok(!/loadGis\(\)\.then\(/.test(js), 'no sign-in chained after loading GIS');
+  assert.match(js, /ask\(\(\) => s\.signIn\(\)/); assert.match(js, /ask\(\(\) => s\.grant\(\['freebusy'\]\)/);
+  assert.match(js, /e\.reason === 'popup_blocked'/, 'Continue with Google on a blocked pop-up'); }
+// the library reports a blocked pop-up as reason popup_blocked
+{ const f = fake(); f.env.gis.initTokenClient = (c) => ({ requestAccessToken() { queueMicrotask(() => c.error_callback({ type: 'popup_failed_to_open' })); } });
+  const s = createSession({ clientId: 'cid', env: f.env }); await assert.rejects(s.signIn(), (e) => e.reason === 'popup_blocked'); }
 console.log('calendar session tests passed');

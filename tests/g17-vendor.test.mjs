@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const dir = new URL('../site/app/vendor/g17/v0.5.0/', import.meta.url);
-const PINNED = '3461f9a50f653bccaba9feef76a64498f5c44855ee24890a4ce403b6328e9e19';
+const dir = new URL('../site/app/vendor/g17/v0.8.0/', import.meta.url);
+const PINNED = '1967dc0d49158cee770fc59c6717f3b987290550f7ad5fcea368074d631ca90a';
 const raw = readFileSync(new URL('manifest.json', dir));
 assert.equal(createHash('sha256').update(raw).digest('hex'), PINNED, 'manifest.json is not the pinned release');
 const m = JSON.parse(raw);

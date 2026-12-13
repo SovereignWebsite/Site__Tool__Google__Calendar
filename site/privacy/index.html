@@ -36,7 +36,7 @@
 <li>The page asks for one permission per feature, only when you press its button: your account's identity to sign in, then <strong>free/busy only</strong> (<code>calendar.freebusy</code>): when you are busy, never the titles, people or details of your events.</li>
 <li>When booking is added, it will ask separately to create its own calendar and manage only that calendar's events (<code>calendar.app.created</code>). It will never ask to read or change your other events.</li>
 <li>The token is sent only to Google (<code>www.googleapis.com</code>). There is no server of ours in the path: nothing passes through us, and we keep nothing.</li>
-<li>No cookies, no analytics, no tracking. Google's sign-in script is loaded only when you press Sign in.</li>
+<li>No cookies, no analytics, no tracking. Google's sign-in script loads only on the Connect page, when that page opens (so that sign-in works in Safari): Google learns of that visit before you press anything. No other page loads anything from Google.</li>
 </ul>
 <h2>Google's use of your data</h2>
 <p>The use of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>

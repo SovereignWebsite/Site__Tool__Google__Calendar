@@ -1,5 +1,5 @@
 // calendar-session.mjs: the Calendar tool's sign-in and Calendar calls, on the Google cell's shared library G17
-// (vendored v0.5.0 in ./vendor/g17/, byte-identical to Site__Tool__Google__Appdata's release, pinned by a test).
+// (vendored v0.8.0 in ./vendor/g17/, byte-identical to Site__Tool__Google__Appdata's release, pinned by a test).
 // - Token handling is G17's: memory only (a reload signs out), one scope per feature from a user action,
 //   include_granted_scopes off, a wider or narrower token refused and revoked.
 // - Scopes (brief G8-G9; chosen by the keeper, recorded by cl-1.gcp in clients.json): free/busy only for now.
@@ -9,9 +9,10 @@
 //   is held, email() is set, and a later grant from another account is refused and revoked (cl-1.google.dev G9-L1).
 // - External project (Dinis, 12 Dec 2026 23:32 UTC): any Google account, while the app is in Google's Testing mode
 //   only the test users Dinis adds.
-import { createSession as g17Session, GoogleApiError, VERSION } from './vendor/g17/v0.5.0/index.mjs';
+import { createSession as g17Session, loadGis, GoogleApiError, VERSION } from './vendor/g17/v0.8.0/index.mjs';
 
 export const G17_VERSION = VERSION;
+export { loadGis };
 export const CALENDAR_SCOPES = Object.freeze({ freebusy: 'https://www.googleapis.com/auth/calendar.freebusy' });
 export const CALENDAR_HOSTS = Object.freeze(['www.googleapis.com']);
 export const FREEBUSY_URL = 'https://www.googleapis.com/calendar/v3/freeBusy';
